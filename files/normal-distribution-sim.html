@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاكاة التوزيع الطبيعي</title>
+<style>
+  :root { --navy:#0A1730; --teal:#0E7C86; --green:#2E9E5B; --bg:#F4F6FA; --line:#D9DFE8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif; background:var(--bg); color:#1E2633; }
+  header { background:var(--navy); color:#fff; padding:22px 28px; }
+  header h1 { margin:0 0 4px; font-size:24px; }
+  header p { margin:0; opacity:.8; font-size:14px; }
+  main { max-width:980px; margin:20px auto; padding:0 16px; display:grid; gap:16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; }
+  canvas { width:100%; height:auto; display:block; }
+  .controls { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin-top:12px; }
+  label { font-size:14px; font-weight:600; display:block; margin-bottom:6px; }
+  input[type=range] { width:100%; accent-color: var(--teal); }
+  input[type=number] { width:100%; padding:8px; border:1px solid var(--line); border-radius:8px; font:inherit; direction:ltr; text-align:right; }
+  .val { font-weight:700; color:var(--teal); }
+  .result { font-size:20px; font-weight:700; color:var(--navy); margin-top:12px; }
+  .q { border-top:1px solid var(--line); padding:12px 0; }
+  .q:first-of-type { border-top:0; }
+  .q button { background:var(--navy); color:#fff; border:0; border-radius:8px; padding:8px 14px; font:inherit; cursor:pointer; }
+  .ans { display:none; margin-top:8px; color:var(--green); font-weight:600; }
+  .ans.show { display:block; }
+  small { color:#5A6473; }
+</style>
+</head>
+<body>
+<header>
+  <h1>محاكاة التوزيع الطبيعي</h1>
+  <p>مبادئ الإحصاء · المخرج م4 · حرّك المتوسط والانحراف المعياري، واختر قيمتين لترى المساحة بينهما.</p>
+</header>
+<main>
+  <section class="card">
+    <canvas id="c" width="940" height="360" aria-label="منحنى التوزيع الطبيعي"></canvas>
+    <div class="controls">
+      <div><label>المتوسط μ: <span class="val" id="muV"></span></label><input id="mu" type="range" min="40" max="100" step="1" value="70"></div>
+      <div><label>الانحراف المعياري σ: <span class="val" id="sdV"></span></label><input id="sd" type="range" min="1" max="20" step="0.5" value="10"></div>
+      <div><label>من القيمة a</label><input id="a" type="number" value="60" step="1"></div>
+      <div><label>إلى القيمة b</label><input id="b" type="number" value="80" step="1"></div>
+    </div>
+    <div class="result" id="res"></div>
+    <small>الحساب بدالة التوزيع التراكمي للتوزيع الطبيعي (تقريب دقيق إلى أربع منازل).</small>
+  </section>
+  <section class="card">
+    <h2 style="margin-top:0">توقّع ثم تحقّق</h2>
+    <div class="q"><p>1) ما نسبة الدرجات بين μ − σ و μ + σ تقريبًا؟ اكتب توقعك، ثم اضبط a و b.</p><button data-q="1">تحقّق</button><div class="ans" id="a1">قرابة 68.27%، أيًّا كان μ و σ.</div></div>
+    <div class="q"><p>2) إذا كبر σ والمتوسط ثابت، ماذا يحدث لارتفاع المنحنى؟</p><button data-q="2">تحقّق</button><div class="ans" id="a2">ينخفض ويتسع، لأن المساحة الكلية تبقى 100%.</div></div>
+    <div class="q"><p>3) في اختبار متوسطه 70 وانحرافه 10، ما نسبة من تزيد درجته على 90؟</p><button data-q="3">تحقّق</button><div class="ans" id="a3">قرابة 2.28%: ضع a = 90 و b = 200.</div></div>
+  </section>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  const cv = $("c"), ctx = cv.getContext("2d");
+  function erf(x){ // Abramowitz-Stegun 7.1.26
+    const s = Math.sign(x); x = Math.abs(x);
+    const t = 1/(1+0.3275911*x);
+    const y = 1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);
+    return s*y;
+  }
+  const cdf = (x,m,s) => 0.5*(1+erf((x-m)/(s*Math.SQRT2)));
+  const pdf = (x,m,s) => Math.exp(-0.5*((x-m)/s)**2)/(s*Math.sqrt(2*Math.PI));
+  function draw(){
+    const mu = +$("mu").value, sd = +$("sd").value;
+    let a = +$("a").value, b = +$("b").value; if (a > b) [a,b] = [b,a];
+    $("muV").textContent = mu; $("sdV").textContent = sd;
+    const W = cv.width, H = cv.height, pad = 40;
+    const xmin = 0, xmax = 140, ymax = pdf(mu,mu,1)*1.1;
+    const X = x => pad + (x-xmin)/(xmax-xmin)*(W-2*pad);
+    const Y = y => H-pad - y/ymax*(H-2*pad);
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle = "#D9DFE8"; ctx.lineWidth = 1; ctx.fillStyle = "#5A6473"; ctx.font = "13px sans-serif"; ctx.textAlign = "center";
+    for (let x = 0; x <= 140; x += 10){ ctx.beginPath(); ctx.moveTo(X(x),H-pad); ctx.lineTo(X(x),H-pad+5); ctx.stroke(); ctx.fillText(x, X(x), H-pad+20); }
+    ctx.beginPath(); ctx.moveTo(pad,H-pad); ctx.lineTo(W-pad,H-pad); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X(Math.max(a,xmin)), Y(0));
+    for (let x = Math.max(a,xmin); x <= Math.min(b,xmax); x += 0.25) ctx.lineTo(X(x), Y(pdf(x,mu,sd)));
+    ctx.lineTo(X(Math.min(b,xmax)), Y(0)); ctx.closePath(); ctx.fillStyle = "rgba(14,124,134,.28)"; ctx.fill();
+    ctx.beginPath(); for (let x = xmin; x <= xmax; x += 0.25){ const px = X(x), py = Y(pdf(x,mu,sd)); x===xmin ? ctx.moveTo(px,py) : ctx.lineTo(px,py); }
+    ctx.strokeStyle = "#0A1730"; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.setLineDash([5,4]); ctx.strokeStyle = "#2E9E5B"; ctx.beginPath(); ctx.moveTo(X(mu),Y(0)); ctx.lineTo(X(mu),Y(pdf(mu,mu,sd))); ctx.stroke(); ctx.setLineDash([]);
+    const p = (cdf(b,mu,sd)-cdf(a,mu,sd))*100;
+    $("res").textContent = `المساحة بين ${a} و ${b} = ${p.toFixed(2)}%`;
+  }
+  ["mu","sd","a","b"].forEach(id => $(id).addEventListener("input", draw));
+  document.querySelectorAll("button[data-q]").forEach(btn => btn.addEventListener("click", () => $("a"+btn.dataset.q).classList.add("show")));
+  draw();
+</script>
+</body>
+</html>
