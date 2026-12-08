@@ -125,7 +125,7 @@
 ### أنشئ المجلدين
 
 ```
-في الموقع الجديد افتح Documents، ثم + New ثم Folder، وأنشئ مجلدين: Requests-Log وCourse-Files. لا تغيّر شيئًا آخر في الموقع.
+في الموقع الجديد افتح Documents، ثم Create or upload ثم Folder، وأنشئ مجلدين: Requests-Log وCourse-Files. لا تغيّر شيئًا آخر في الموقع.
 ```
 
 ### ارفع الملفات
@@ -134,7 +134,7 @@
 ارفع الملفات المرفقة إلى مكتبة Documents في الموقع:
 - requests-log.xlsx إلى مجلد Requests-Log
 - week6-plan.pdf وsections.csv إلى مجلد Course-Files
-ادخل كل مجلد ثم اضغط Upload ثم Files. لا تغيّر أسماء الملفات.
+ادخل كل مجلد ثم Create or upload ثم Files upload. لا تغيّر أسماء الملفات.
 بعدها افتح requests-log.xlsx في Excel على الويب، وتأكد أن فيه جدولًا اسمه Requests، ثم أغلقه دون تعديل.
 ```
 
@@ -157,7 +157,7 @@
 - Document Library: Documents
 - File: الملف requests-log.xlsx داخل مجلد Requests-Log
 - Table: Requests
-ثم املأ الأعمدة من Dynamic content لخطوة Get response details:
+ثم افتح Advanced parameters واضغط Show all لتظهر أعمدة الجدول، واملأها من Dynamic content لخطوة Get response details:
 - التاريخ: Submission time
 - نوع الطلب، ورقم الشعبة، والموضوع، والتفاصيل: إجابة السؤال الذي يحمل الاسم نفسه
 - البريد: Responders' Email
@@ -304,6 +304,7 @@
    - المتطلبات وطريقة التشغيل بالأوامر.
    - شرح الكود دالةً دالة: ماذا تفعل ولماذا.
    - المخرجات المتوقعة بالأرقام التي ظهرت عند التشغيل، مع تنبيه أن الارتباط لا يعني السببية.
+   ابدأ كل سطر وكل عنصر في القوائم بكلمة عربية، فـ GitHub يحدد اتجاه السطر من أول حرف فيه.
    - طريقة الاستشهاد بالمستودع، والترخيص المقترح.
 3. أعطني README.md ملفًا أنزّله.
 ```
@@ -319,14 +320,20 @@
 في النهاية أعطني رابط المستودع.
 ```
 
-## الدرس 12: إضافة GitHub: أنشئ صفحة وابحث بأمر
+## الدرس 12: إضافة GitHub في Claude Code: صفحة على الإنترنت، وبحث بأمر
+
+### ثبّت الإضافة
+
+```
+/plugin install github@claude-plugins-official
+```
 
 ### أنشئ صفحة بأمر
 
 ```
 باستخدام إضافة GitHub:
 1. أنشئ في حسابي مستودعًا عامًا اسمه chem-lab-demo، ووصفه «معمل معايرة افتراضي (تجريبي)».
-2. ارفع إليه الملف المرفق chem-titration-lab.html باسم index.html، ومعه README قصير بالعربية يشرح المعمل وكيف يُفتح مفتاح الأستاذ.
+2. ارفع إليه الملف chem-titration-lab.html من هذا المجلد باسم index.html، ومعه README قصير بالعربية يشرح المعمل وكيف يُفتح مفتاح الأستاذ. ابدأ كل سطر في README بكلمة عربية.
 3. أعطني رابط المستودع، وقل لي ما الخطوة الباقية لتعمل الصفحة على GitHub Pages.
 ```
 
