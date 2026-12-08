@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اليوم الثالث: أتمتة Blackboard ومعامل افتراضية</title>
+<meta name="description" content="اليوم الثالث من ورشة الذكاء الاصطناعي في عمل الأستاذ الجامعي: Claude كأداة أتمتة في Blackboard، ومعملان افتراضيان للأمن السيبراني والكيمياء، وبناء صفحة ورشة ونشرها.">
+<meta name="theme-color" content="#0A1730">
+<meta property="og:title" content="اليوم الثالث: أتمتة Blackboard ومعامل افتراضية">
+<meta property="og:description" content="8 دروس: إعلان وملف في عشر شعب بأمر واحد، ومعمل أمن سيبراني، ومعمل معايرة كيميائية، وصفحة ورشة منشورة.">
+<meta property="og:image" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{--navy:#0A1730;--navy2:#13254A;--teal:#0E7C86;--green:#2E9E5B;--green2:#5CD08B;--mint:#E6F5EC;--bg:#F4F6FA;--card:#fff;--line:#DDE3EC;--ink:#1E2633;--muted:#5A6473;--warn:#FFF6E0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px}
+a{color:var(--teal)}
+bdi{unicode-bidi:isolate}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+/* hero */
+.hero{background:radial-gradient(circle at 12% 0%,#1C3A6E 0,var(--navy) 60%);color:#fff;padding:44px 0 40px}
+.eyebrow{display:inline-block;background:rgba(92,208,139,.16);color:#86E6AE;border-radius:999px;padding:3px 14px;font-size:14px;font-weight:600}
+.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.3;margin:14px 0 8px}
+.hero p.sub{margin:0 0 18px;opacity:.88;font-size:17px}
+.outs{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 22px}
+.outs li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:6px 12px;font-size:14px;font-weight:600}
+.outs li:before{content:"✓";color:var(--green2);margin-left:8px}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;opacity:.9;margin-bottom:18px}
+.bar{flex:1;max-width:280px;height:7px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green2);width:0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;text-decoration:none;border:0;border-radius:12px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.35)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.meta{font-size:13px;opacity:.7;margin-top:14px}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:22px 0}
+.card h2{margin:0 0 10px;font-size:20px;color:var(--navy)}
+ol.nums{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ol.nums li{display:flex;gap:12px}
+.n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--mint);color:var(--green);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+h2.sec{font-size:19px;color:var(--navy);margin:30px 0 10px}
+ul.lessons{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.lessons a{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+ul.lessons a:hover{border-color:var(--teal);transform:translateY(-1px)}
+.ln{flex:none;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.done .ln{background:var(--green)}
+.lt{flex:1}
+.lt b{display:block;font-size:17px}
+.lt span{font-size:13px;color:var(--muted)}
+.opt{display:inline-block;background:var(--warn);color:#8A5A00;border-radius:6px;padding:0 8px;font-size:12px;font-weight:600;margin-right:6px}
+.dur{font-size:13px;color:var(--muted);white-space:nowrap}
+footer{color:var(--muted);font-size:13px;padding:30px 0 50px;text-align:center}
+/* lesson */
+.topbar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:52px}
+.topbar a{color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+.topbar .bar{max-width:none}
+.topbar .cnt{font-size:13px;opacity:.85;white-space:nowrap}
+.lhead{padding:26px 0 6px}
+.kicker{color:var(--green);font-weight:700;font-size:14px}
+.lhead h1{font-size:clamp(26px,4.5vw,36px);margin:4px 0 8px;color:var(--navy);line-height:1.35}
+.lhead p{margin:0 0 6px;font-size:17px}
+.pre{font-size:15px;color:var(--muted)}
+.pre b{color:var(--ink)}
+.block{margin:26px 0}
+.bh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.bh .n{width:32px;height:32px;background:var(--navy);color:#fff;font-size:16px}
+.bh h2{margin:0;font-size:22px;color:var(--navy);flex:1}
+.bh .dur{font-size:14px}
+.vid{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/10}
+.vid video{width:100%;height:100%;display:block;object-fit:contain}
+.chap{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;margin-top:-8px;padding:16px 16px 10px}
+.chap .vt{font-weight:700;margin:2px 0 8px;color:var(--navy)}
+.chap button{display:flex;gap:12px;width:100%;text-align:right;background:none;border:0;border-radius:8px;padding:6px 8px;font:inherit;color:var(--ink);cursor:pointer}
+.chap button:hover,.chap button.on{background:var(--mint)}
+.chap button span{direction:ltr;color:var(--teal);font-weight:600;min-width:44px;text-align:left}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--teal);font-weight:600}
+.tr{font-size:15px;color:var(--muted)}
+.tr p{margin:6px 0}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.where{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 10px;font-size:14px;color:var(--teal);font-weight:600;margin-bottom:8px}
+.step p{margin:4px 0 10px}
+.pbox{border:1px solid var(--line);border-right:5px solid var(--teal);border-radius:10px;background:#FBFCFE}
+.pbar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--line)}
+.pbar b{font-size:14px;color:var(--teal)}
+.copy{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:6px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.copy.ok{background:var(--green)}
+.pbox pre{margin:0;padding:12px 14px;white-space:pre-wrap;font-family:inherit;font-size:15.5px;line-height:1.75}
+.res{background:var(--mint);color:#14532D;border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15px}
+.res b{margin-left:6px}
+.files{display:grid;gap:8px}
+.files a{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none;color:inherit}
+.files a:hover{border-color:var(--teal)}
+.ext{flex:none;min-width:52px;text-align:center;background:var(--navy);color:#fff;border-radius:7px;font-size:12px;font-weight:700;padding:3px 6px;direction:ltr}
+.files .fn{font-size:13px;color:var(--muted);direction:ltr;margin-right:auto}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.checks label{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
+.checks input{width:18px;height:18px;margin-top:5px;accent-color:var(--green)}
+.trouble details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.trouble summary{color:var(--ink)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin:34px 0 10px;flex-wrap:wrap}
+.nav .btn.sec2{background:#fff;color:var(--navy);border:1px solid var(--line)}
+@media (max-width:600px){.dur{display:none}.lt b{font-size:16px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<footer><div class="wrap">اليوم الثالث · <a href="../">صفحة الورشة الرئيسية</a> · كل بيانات الأمثلة وأسماؤها افتراضية · <a href="https://github.com/dalalealqahtani/ai-teaching-workshop">الملفات على GitHub</a></div></footer>
+<script>
+const DATA = {"site": {"url": "https://dalalealqahtani.github.io/ai-teaching-workshop/day3/", "repo": "https://github.com/dalalealqahtani/ai-teaching-workshop", "slug": "ai-teaching-workshop-day3", "eyebrow": "ورشة الذكاء الاصطناعي في عمل الأستاذ الجامعي · اليوم الثالث", "title": "اليوم الثالث: أتمتة Blackboard ومعامل افتراضية", "subtitle": "بأمر واحد ينشر Claude إعلانًا ويرفع ملفًا في عشر شعب، ويبني لك معملًا افتراضيًا تفاعليًا، وصفحة مثل هذه الصفحة.", "description": "اليوم الثالث من ورشة الذكاء الاصطناعي في عمل الأستاذ الجامعي: Claude كأداة أتمتة في Blackboard، ومعملان افتراضيان للأمن السيبراني والكيمياء، وبناء صفحة ورشة ونشرها.", "og_description": "8 دروس: إعلان وملف في عشر شعب بأمر واحد، ومعمل أمن سيبراني، ومعمل معايرة كيميائية، وصفحة ورشة منشورة.", "outcomes": ["إعلان في عشر شعب بأمر واحد", "ملف مرفوع في كل الشعب", "معمل أمن سيبراني تفاعلي", "معمل كيمياء تفاعلي", "صفحة ورشة منشورة برابط"], "before": [["تطبيق Claude على حاسوبك بخطة مدفوعة.", "Pro أو Max أو Team أو Enterprise، ومعه إضافة Claude in Chrome أو المتصفح المدمج في التطبيق."], ["حساب Blackboard ومقرر للتجربة.", "مقرر تجريبي أو شعبتان من مقرراتك: نحفظ الإعلانات مسودات ونبقي الملفات مخفية، فلا يصل للطلاب شيء."], ["مجلد باسم workshop على جهازك.", "تفك فيه حقيبة اليوم وتحفظ فيه ما تنتجه الدروس."], ["خصوصية الطلاب أولًا.", "لا تطلب من Claude فتح مركز التقديرات أو قوائم الطلاب، ولا تضع بيانات حقيقية في أي معمل أو صفحة."]], "kit": ["files/day3-kit.zip", "حقيبة اليوم الثالث"], "footer_html": "اليوم الثالث · <a href=\"../\">صفحة الورشة الرئيسية<\/a> · كل بيانات الأمثلة وأسماؤها افتراضية · <a href=\"https://github.com/dalalealqahtani/ai-teaching-workshop\">الملفات على GitHub<\/a>"}, "sections": [["الافتتاح", ["start"]], ["أتمتة Blackboard بأمر واحد، مثل Power Automate", ["bb-idea", "bb-announce", "bb-upload", "bb-repeat"]], ["معامل افتراضية بصفحة HTML", ["cyber-lab", "chem-lab"]], ["صفحة مثل هذه", ["page-like-this"]]], "order": ["start", "bb-idea", "bb-announce", "bb-upload", "bb-repeat", "cyber-lab", "chem-lab", "page-like-this"], "lessons": {"start": {"id": "start", "n": 1, "title": "ابدأ هنا: جهّز Claude والمتصفح", "kind": "video", "optional": false, "minutes": 10, "summary": "اليوم لا يكتفي Claude بالكتابة: يعمل داخل المتصفح نيابة عنك، فيفتح Blackboard وينشر ويرفع وأنت تراقب. جهّز التطبيق والمتصفح وحقيبة الملفات قبل الدروس.", "before": null, "section": "الافتتاح", "steps": [{"text": "ملف ZIP فيه قائمة الشعب، ونص الإعلان، وخطة أسبوعية للرفع، والمعملان الجاهزان، وقوالب الأوامر. فكّه في مجلد workshop.", "where": "هذه الصفحة ← حقيبة اليوم الثالث", "title": "نزّل حقيبة اليوم"}, {"text": "الأتمتة في المتصفح تحتاج تطبيق Claude على الحاسوب (ماك أو ويندوز) وخطة مدفوعة. موقع claude.ai وحده يكفي لدروس المعامل والصفحة فقط.", "where": "claude.com/download", "title": "ثبّت تطبيق Claude وسجّل الدخول"}, {"result": "Claude in Chrome مفعّل في قائمة Connectors، أو المتصفح المدمج هو المختار.", "text": "الأسهل: إضافة Claude in Chrome، فهي تعمل في Chrome الذي سجّلت فيه دخول الجامعة. فعّلها من الإعدادات، ثم ثبّت الإضافة من Chrome Web Store وسجّل فيها بحسابك نفسه. البديل: المتصفح المدمج في تطبيق Claude، لا يحتاج تثبيتًا لكنك تسجّل فيه دخول Blackboard مرة، وتختاره من إعداد Preferred browser.", "where": "Claude ← Settings ← Connectors ← Claude in Chrome ← Configure", "title": "اختر المتصفح الذي يعمل فيه Claude"}, {"result": "ترى قائمة مقرراتك في صفحة Courses.", "text": "Claude لا يكتب كلمات المرور ولا رموز التحقق. أنت تسجّل الدخول، وهو يعمل داخل جلستك المفتوحة.", "where": "المتصفح الذي اخترته ← Blackboard الجامعة", "title": "سجّل دخول Blackboard بنفسك"}, {"text": "الأفضل مقرر تجريبي (Sandbox) إن كان عندك. وإلا فشعبتان من مقرراتك: في التمارين نحفظ الإعلان مسودة ونبقي الملف مخفيًا، فلا يصل للطلاب شيء.", "where": "Blackboard ← Courses", "title": "حدّد شعبتين للتجربة"}], "files": [{"name": "day3-kit.zip", "label": "حقيبة اليوم الثالث كاملة (ZIP)", "size": 63384}, {"name": "day3-prompts.md", "label": "كل أوامر اليوم في ملف واحد", "size": 11922}], "done": ["نزّلت الحقيبة وفككتها", "Claude in Chrome مفعّل أو المتصفح المدمج جاهز", "سجّلت دخول Blackboard في المتصفح نفسه", "حددت شعبتين للتجربة"], "trouble": [["لا أجد Claude in Chrome في Connectors", "حدّث تطبيق Claude وأعد تشغيله. وإن كان حسابك من الجامعة (Team أو Enterprise) فقد يكون المسؤول أوقف الإضافة: استخدم المتصفح المدمج."], ["الإضافة لا تتصل بالتطبيق", "أعد تشغيل Chrome وتطبيق Claude، وتأكد أنك سجّلت الدخول بالحساب نفسه في الاثنين."], ["أستخدم Safari أو Edge", "الإضافة تعمل في Google Chrome فقط. استخدم المتصفح المدمج في تطبيق Claude."]]}, "bb-idea": {"id": "bb-idea", "n": 2, "title": "فكّر معي: عشر شعب وإعلان واحد", "kind": "video", "optional": false, "minutes": 10, "summary": "قبل أي أمر نحوّل المهمة المتكررة إلى سير عمل كما في Power Automate: مشغّل، وخطوات، وتكرار، ونقطة مراجعة. الفرق أنك تكتبه بالعربية بدل أن تبنيه بالسحب والإفلات.", "before": null, "section": "أتمتة Blackboard بأمر واحد، مثل Power Automate", "steps": [{"text": "د. نورة (افتراضية) تدرّس مبادئ الإحصاء لعشر شعب، ولكل شعبة مقرر مستقل في Blackboard. كل أسبوع تنشر الإعلان نفسه وترفع الملف نفسه في الشعب العشر. ثلاث دقائق للشعبة تعني نصف ساعة كل أسبوع، أي قرابة سبع ساعات ونصف في فصل من 15 أسبوعًا.", "where": "مقرر افتراضي: مبادئ الإحصاء", "title": "المثال"}, {"text": "المشغّل: أمرك أنت. الخطوات: افتح المقرر ← Announcements ← + ← العنوان والنص ← حفظ. التكرار: لكل شعبة في قائمة الشعب. نقطة المراجعة: يعرض عليك الشعبة الأولى قبل أن يكمل. والنتيجة: جدول يقول أين نجح وأين لم ينجح.", "where": "ورقة وقلم", "title": "فكّكها كما يفكّكها Power Automate"}, {"text": "الأمر الجيد يحدد المسموح والممنوع. قل صراحة: لا يفتح مركز التقديرات (Gradebook) ولا قائمة الطلاب، ولا يغيّر أي إعداد، ولا يحذف شيئًا. وإذا لم يجد شعبة يتجاوزها ويكمل بدل أن يتوقف.", "where": "الأمر نفسه", "title": "حدّد ما لا يلمسه Claude"}, {"result": "ملف فيه اسم كل شعبة كما يظهر في Blackboard، ومعرّفها إن احتجت.", "text": "افتح الملف في Excel. الأسماء في الملف افتراضية: اكتب أسماء شعبك كما تظهر في صفحة Courses بالضبط. وإن تشابهت الأسماء فأضف معرّف المقرر (Course ID) الظاهر تحت اسمه.", "where": "الحقيبة ← sections.csv", "title": "جهّز قائمة الشعب"}], "files": [{"name": "sections.csv", "label": "قائمة عشر شعب (افتراضية) تعدّلها بأسماء شعبك", "size": 1088}], "done": ["أعرف المشغّل والخطوات والتكرار ونقطة المراجعة لمهمتي", "كتبت ما يُمنع على Claude لمسه", "جهّزت ملف الشعب بأسماء شعبي"], "trouble": [["أسماء الشعب متشابهة جدًا", "ضع معرّف المقرر (Course ID) في الملف بجانب الاسم: يبحث Claude به فلا يخلط بين الشعب."], ["ليس عندي إلا شعبة واحدة", "طبّق على مقرراتك المختلفة: إعلان مثل موعد الساعات المكتبية يصلح لكل مقررات الفصل."]]}, "bb-announce": {"id": "bb-announce", "n": 3, "title": "إعلان واحد في شعبتين، ثم في العشر", "kind": "practice", "optional": false, "minutes": 25, "summary": "بأمر واحد يفتح Claude كل شعبة، ويكتب الإعلان، ويعرض عليك الأولى قبل أن يكمل. نجرب على شعبتين ونحفظ الإعلان مسودة، ثم نوسّع للعشر.", "before": "Blackboard مفتوح ومسجّل الدخول في المتصفح الذي يعمل فيه Claude، وملف sections.csv بأسماء شعبك.", "section": "أتمتة Blackboard بأمر واحد، مثل Power Automate", "steps": [{"text": "اكتب الأمر في التطبيق. يفتح Claude Blackboard في تبويب ويعمل فيه وأنت تراقب، ويمكنك إيقافه في أي لحظة.", "where": "تطبيق Claude ← محادثة جديدة", "title": "افتح محادثة جديدة"}, {"result": "يفتح Claude الشعبة الأولى ويكتب الإعلان، ثم يتوقف ويعرضه عليك. بعد موافقتك يكمل الثانية، ثم يعرض جدولًا من سطرين.", "prompt": "افتح Blackboard في المتصفح (سجّلتُ الدخول بنفسي).\nأريد إضافة الإعلان نفسه في هاتين الشعبتين:\n1. [اسم الشعبة الأولى، كما يظهر في صفحة المقررات بالضبط]\n2. [اسم الشعبة الثانية]\n\nفي كل شعبة: افتح المقرر ← Announcements ← زر + لإنشاء إعلان، واكتب:\nالعنوان: تذكير: الاختبار القصير الثاني يوم الأحد\nالنص:\nطلابنا الأعزاء، الاختبار القصير الثاني يوم الأحد القادم في وقت المحاضرة، ومدته 20 دقيقة، ويشمل الفصلين الثالث والرابع. أحضروا الآلة الحاسبة. بالتوفيق.\n\nالقواعد:\n- في الشعبة الأولى توقّف قبل الحفظ واعرض عليّ الإعلان. بعد موافقتي أكمل الشعبة الثانية بالنص نفسه دون أن تسألني.\n- احفظ الإعلان مسودة ولا تنشره، ولا ترسل نسخة بالبريد.\n- لا تفتح مركز التقديرات ولا قائمة الطلاب، ولا تغيّر أي شيء آخر في المقرر.\n- إن لم تجد شعبة أو ظهر خطأ فتجاوزها وأكمل الباقي.\nفي النهاية أعطني جدولًا: الشعبة، تم أو لم يتم، ملاحظة.", "text": "ضع اسمي شعبتيك مكان ما بين القوسين.", "where": "تطبيق Claude ← مربع الكتابة", "title": "أمر التجربة: شعبتان ومسودة"}, {"result": "إعلان مسودة في كل شعبة، لم يُنشر ولم يصل للطلاب.", "text": "افتح الشعبتين وتأكد أن الإعلان محفوظ مسودة، وأن النص كامل والتنسيق سليم.", "where": "Blackboard ← الشعبة ← Announcements", "title": "تحقق بعينك"}, {"result": "جدول بالشعب العشر. أي شعبة لم تتم يظهر سببها، مثل: الاسم غير موجود.", "prompt": "ممتاز. نفّذ الإعلان نفسه، بالقواعد نفسها، في كل الشعب الواردة في الملف المرفق sections.csv، ما عدا الشعبتين اللتين انتهينا منهما.\nهذه المرة اعرض عليّ أول شعبة جديدة فقط، ثم أكمل الباقي دون سؤال.\nفي النهاية أعطني جدول الشعب العشر كلها.", "where": "المحادثة نفسها ← أرفق sections.csv", "title": "وسّعها إلى عشر شعب"}, {"result": "Claude يطلب تأكيدك قبل النشر، ثم ينشر ويعطيك الجدول.", "text": "حين تطمئن للنتيجة، غيّر سطر «احفظ الإعلان مسودة» إلى «انشر الإعلان وأرسل نسخة بالبريد للطلاب». ولإعلان يظهر في موعد لاحق اكتب: «فعّل Schedule announcement على يوم كذا الساعة كذا». الإعلان المجدول لا تُرسل معه نسخة بالبريد، وهذا من Blackboard نفسه.", "where": "الأمر نفسه ← سطر الحفظ", "title": "في الاستخدام الحقيقي: انشر أو جدوِل"}], "files": [{"name": "announcement-quiz2.txt", "label": "نص الإعلان (افتراضي) جاهز للصق", "size": 477}, {"name": "sections.csv", "label": "قائمة الشعب (افتراضية)", "size": 1088}], "done": ["الإعلان محفوظ مسودة في شعبتين", "رأيت الشعبة الأولى ووافقت قبل أن يكمل Claude", "حصلت على جدول بنتيجة كل شعبة", "أعرف ما أغيّره في الأمر للنشر الفعلي أو للجدولة"], "trouble": [["Claude لا يجد الشعبة", "اكتب الاسم كما يظهر في Courses حرفًا بحرف، أو أضف معرّف المقرر (Course ID). وتأكد أن الشعبة غير مخفية في قائمة مقرراتك."], ["توقف وطلب تسجيل الدخول", "انتهت جلسة Blackboard. سجّل الدخول بنفسك في التبويب نفسه، ثم اكتب له: أكمل."], ["يسألني قبل كل شعبة", "هذا حرص منه قبل أي نشر. أجب بنعم، أو اكتب في الأمر صراحة: بعد موافقتي على الأولى أكمل الباقي دون سؤال."], ["لا يستطيع نشر الإعلان (Post)", "Blackboard لا ينشر إعلانًا في مقرر لم يُتح للطلاب بعد. احفظه مسودة وانشره بعد إتاحة المقرر."], ["ظهر الإعلان مكررًا أو ناقصًا", "اطلب منه فتح الإعلان وتصحيحه، واحذف المسودة الزائدة بنفسك."]]}, "bb-upload": {"id": "bb-upload", "n": 4, "title": "ارفع ملفًا في كل الشعب بأمر", "kind": "practice", "optional": false, "minutes": 20, "summary": "ترفق الملف في المحادثة مرة واحدة، فيرفعه Claude إلى محتوى كل شعبة داخل مجلد الأسبوع، ويبقيه مخفيًا حتى تراجعه، ثم يُظهره للطلاب بأمر.", "before": "أنهيت درس الإعلان، ومعك week6-plan.pdf من الحقيبة أو أي ملف صغير من ملفاتك.", "section": "أتمتة Blackboard بأمر واحد، مثل Power Automate", "steps": [{"result": "يظهر الملف مرفقًا في المحادثة.", "text": "أو اسحب الملف وأفلته في المحادثة. الملفات الصغيرة (بضعة ميغابايت) يرفعها Claude مباشرة، وللكبيرة انظر «إذا واجهتك مشكلة».", "where": "تطبيق Claude ← مربع الكتابة ← زر +", "title": "أرفق الملف في المحادثة"}, {"result": "في كل شعبة مجلد «الأسبوع 6» وبداخله الملف، وبجانبه Hidden from students.", "prompt": "ارفع الملف المرفق week6-plan.pdf إلى Blackboard في هاتين الشعبتين:\n1. [اسم الشعبة الأولى]\n2. [اسم الشعبة الثانية]\n\nفي كل شعبة:\n- افتح Course Content، وابحث عن مجلد «الأسبوع 6». إن لم يوجد فأنشئ مجلدًا بهذا الاسم.\n- داخل المجلد: زر + ← Upload، وارفع الملف.\n- اترك الملف مخفيًا عن الطلاب (Hidden from students).\n- اعرض عليّ نتيجة الشعبة الأولى قبل أن تكمل الثانية.\nلا تحذف ولا تنقل أي محتوى موجود. في النهاية أعطني جدولًا: الشعبة، تم أو لم يتم، مكان الملف.", "where": "تطبيق Claude ← مربع الكتابة", "title": "أمر الرفع"}, {"result": "الحالة في الشعبتين: Visible to students.", "prompt": "اجعل الملف week6-plan.pdf ومجلد «الأسبوع 6» مرئيين للطلاب (Visible to students) في الشعبتين، ولا تغيّر شيئًا آخر.", "text": "افتح الملف في شعبة واحدة وتأكد أنه يفتح. المحتوى الجديد في Blackboard Ultra مخفي عن الطلاب افتراضيًا، فاطلب بعدها:", "where": "Blackboard ← Course Content ← الأسبوع 6", "title": "تحقق، ثم أظهره للطلاب"}, {"result": "جدول بعشر شعب وعمودين: الإعلان والملف.", "prompt": "في كل الشعب الواردة في sections.csv المرفق:\n1. أضف الإعلان نفسه الذي كتبناه (مسودة).\n2. ارفع week6-plan.pdf إلى مجلد «الأسبوع 6» واتركه مخفيًا.\nاعرض عليّ أول شعبة فقط ثم أكمل. وفي النهاية جدول: الشعبة، الإعلان، الملف، ملاحظة.", "where": "المحادثة نفسها ← أرفق sections.csv وweek6-plan.pdf", "title": "للعشر شعب: الإعلان والملف معًا"}], "files": [{"name": "week6-plan.pdf", "label": "خطة الأسبوع السادس (افتراضية) للتدريب على الرفع", "size": 39164}], "done": ["الملف مرفوع في مجلد «الأسبوع 6» في شعبتين", "فتحت الملف في Blackboard وتأكدت أنه سليم", "جعلته مرئيًا للطلاب بأمر، أو أبقيته مخفيًا عن قصد"], "trouble": [["قال Claude إنه لا يستطيع رفع الملف", "تأكد أن الملف مرفق في المحادثة نفسها. وإن كان كبيرًا: ارفعه مرة واحدة إلى OneDrive الجامعة، وانسخ رابط المشاركة، واطلب من Claude إضافة رابط (Link) في كل شعبة بدل رفع الملف."], ["رُفع الملف خارج المجلد", "اطلب منه نقله إلى المجلد، وأضف في الأمر: «داخل المجلد، لا في الصفحة الرئيسية للمحتوى»."], ["أنشأ مجلدًا ثانيًا", "يحدث حين يختلف اسم المجلد قليلًا (مثل «أسبوع 6»). اكتب في الأمر الاسم كما هو عندك بالضبط، واحذف المجلد المكرر."]]}, "bb-repeat": {"id": "bb-repeat", "n": 5, "title": "اجعلها تتكرر: مهارة لكل أسبوع", "kind": "practice", "optional": true, "minutes": 15, "summary": "ما فعلته اليوم يتكرر كل أسبوع. احفظه مهارة، فيصير الأمر سطرين: ماذا تنشر وأين، وClaude يعرف الخطوات والقواعد.", "before": "أنهيت درسي الإعلان والرفع في المحادثة نفسها.", "section": "أتمتة Blackboard بأمر واحد، مثل Power Automate", "steps": [{"result": "بطاقة مهارة تراجعها، ثم تحفظها منها.", "prompt": "حوّل ما فعلناه في هذه المحادثة إلى مهارة اسمها bb-sections.\nتستقبل المهارة: نص إعلان أو ملفًا مرفقًا، وقائمة شعب (أو ملف sections.csv)، وطريقة الحفظ (مسودة، أو نشر الآن، أو جدولة بتاريخ).\nوتلتزم بالقواعد نفسها: تعرض أول شعبة قبل الإكمال، ولا تفتح التقديرات ولا قائمة الطلاب، ولا تحذف شيئًا، وتنهي بجدول نتائج.\nاعرضها عليّ لأراجعها قبل الحفظ.", "where": "المحادثة نفسها", "title": "حوّل المحادثة إلى مهارة"}, {"result": "يطبق Claude الخطوات والقواعد نفسها دون أن تشرحها من جديد.", "prompt": "/bb-sections\nأعلن في كل الشعب: «الساعات المكتبية هذا الأسبوع يوم الثلاثاء من 10 إلى 12 في المكتب 214». انشره الآن مع نسخة بالبريد.", "where": "تطبيق Claude ← محادثة جديدة", "title": "استعملها الأسبوع القادم"}, {"text": "بدل أن تنتظر موعدًا لتشغّل Claude، اطلب منه الآن إنشاء الإعلانات مع Schedule announcement بتاريخ النشر. ينشرها Blackboard في موعدها حتى لو كان حاسوبك مغلقًا.", "where": "الأمر ← Schedule announcement", "title": "للجدولة استعمل Blackboard نفسه"}, {"text": "إذا كانت المهمة كثيرة التفاصيل (مثل إنشاء اختبار وضبط إعداداته)، فميزة Record a skill تحوّل تسجيل شاشتك وشرحك بصوتك إلى مهارة.", "where": "درس المهارات في الورشة", "title": "للمهام الطويلة: سجّلها بالشاشة"}], "files": [], "done": ["حفظت مهارة bb-sections بعد مراجعتها", "جربتها بأمر من سطرين", "أعرف كيف أجدول إعلانًا من Blackboard نفسه"], "trouble": [["لا تظهر بطاقة حفظ المهارة", "تأكد أن المهارات (Skills) مفعّلة في إعدادات حسابك. أو اطلب من Claude ملف المهارة وارفعه بنفسك من صفحة المهارات."], ["المهارة لا تُستدعى", "اكتب اسمها في أول الأمر بعد شرطة مائلة، أو قل: «استخدم مهارة bb-sections»."]]}, "cyber-lab": {"id": "cyber-lab", "n": 6, "title": "معمل أمن سيبراني افتراضي بصفحة واحدة", "kind": "practice", "optional": false, "minutes": 30, "summary": "تصف المعمل كما تصف تجربة لزميل: الهدف، والمحطات، وما يفعله الطالب، وكيف يعرف أنه نجح. يبني Claude صفحة HTML واحدة تعمل بلا إنترنت، فتجربها كطالب ثم تحسّنها بأمر ثانٍ.", "before": null, "section": "معامل افتراضية بصفحة HTML", "steps": [{"result": "رسالة تصيّد تكتشف علاماتها، ومقياس لكلمة المرور، وتشفير قيصر تكسره، ثم تقرير في الآخر.", "text": "افتحه في المتصفح ومرّ على المحطات الثلاث كطالب. هذا قريب مما سيبنيه الأمر التالي.", "where": "الحقيبة ← cyber-lab.html", "title": "جرّب المثال الجاهز أولًا"}, {"result": "صفحة تفاعلية تظهر بجانب المحادثة، ومعها ملخص لما اختبره Claude.", "prompt": "ابنِ لي معملًا افتراضيًا تفاعليًا في صفحة HTML واحدة لمقرر «مقدمة في الأمن السيبراني» لطلاب السنة الأولى.\n\nالهدف: يتدرب الطالب على اكتشاف التصيّد، وتقييم قوة كلمات المرور، وفهم ضعف التشفير البسيط.\n\nالمحطات:\n1. رسالة تصيّد من جهة افتراضية (لا تقلّد أي جهة حقيقية، واستخدم نطاقات افتراضية مثل school.example). فيها 6 علامات مشبوهة: المرسل، والاستعجال، والتحية العامة، ورابط نصه يختلف عن عنوانه، وطلب كلمة المرور، ومرفق بامتداد مزدوج. يضغط الطالب على كل علامة فتتلون ويظهر شرح قصير، والضغط على جزء سليم محاولة خاطئة. بعدها سؤال: ما التصرف الصحيح؟\n2. مقياس كلمة المرور: يكتب الطالب كلمة تجريبية فيرى وقت الكسر التقديري وملاحظات (الطول، والتكرار، والكلمات الشائعة). الهدف كلمة تصمد أكثر من 100 سنة. نبّهه ألا يكتب كلمته الحقيقية.\n3. تشفير قيصر: يجرب التشفير بشريط للمفتاح، ثم يكسر رسالة مشفرة بتجربة المفاتيح الـ25 ويكتب المفتاح الصحيح.\n4. تقرير: الاسم، ونتيجة كل محطة، وعدد المحاولات، وسؤال تأمل، مع زر نسخ وزر طباعة.\n\nالشروط:\n- عربية من اليمين لليسار، تعمل على الجوال، بلا مكتبات خارجية ولا إنترنت.\n- لا ترسل أي بيانات إلى أي مكان.\n- تغذية راجعة فورية بعد كل محاولة، ولا تكتمل المحطة إلا بعد سؤالها.\nبعد البناء جرّب كل محطة بنفسك، وأخبرني بما اختبرته.", "where": "Claude ← محادثة جديدة", "title": "اطلب المعمل"}, {"result": "قائمة قصيرة بما تريد تعديله.", "text": "تصرف كطالب لا يعرف الإجابة: اضغط أجزاء سليمة، واكتب كلمة مرور ضعيفة، وجرّب مفتاحًا خاطئًا. دوّن أي زر لا يعمل أو شرح غير دقيق.", "where": "المعاينة بجانب المحادثة", "title": "جرّبه كطالب"}, {"result": "نسخة جديدة فيها المحطة الجديدة، والمحطات القديمة تعمل كما كانت.", "prompt": "ثلاثة تعديلات:\n1. أضف محطة: «هل هذا الرابط آمن؟» تعرض 6 روابط افتراضية، يصنفها الطالب آمنًا أو مشبوهًا ويرى السبب.\n2. اجعل الرسالة المشفرة في محطة قيصر تتغير عشوائيًا بين خمس رسائل كلما فُتحت الصفحة.\n3. غيّر ألوان الصفحة إلى ألوان جامعتي: [اكتب لونين].\nلا تغيّر شيئًا آخر يعمل الآن.", "where": "المحادثة نفسها", "title": "حسّنه بأمر ثانٍ"}, {"text": "انشر الصفحة من Claude واحصل على رابط تضيفه في Blackboard كرابط (Link)، أو نزّل ملف HTML وارفعه بأمر كما في درس الرفع. بعض الأنظمة تنزّل ملف HTML بدل عرضه، فالرابط أسهل للطلاب. والطالب ينسخ تقريره ويسلّمه في واجب.", "where": "المعاينة ← المشاركة أو التنزيل", "title": "أوصله لطلابك"}], "files": [{"name": "cyber-lab.html", "label": "المثال الجاهز: معمل الأمن السيبراني بثلاث محطات وتقرير", "size": 29907}, {"name": "lab-prompt-template.txt", "label": "قالب أمر لأي معمل افتراضي في تخصصك", "size": 2077}], "done": ["عندي صفحة معمل تعمل بمحطاتها وتقريرها", "جربتها كطالب ووجدت شيئًا أحسّنه", "عدّلتها بأمر ثانٍ دون أن يتعطل ما كان يعمل", "أعرف كيف أوصلها لطلابي"], "trouble": [["توقف Claude في منتصف الصفحة", "اكتب: «أكمل من حيث توقفت». أو اطلب المحطات واحدة بعد أخرى: الأولى، ثم أضف الثانية."], ["زر لا يعمل", "صف ما حدث بدقة: «كتبت 7 وضغطت تحقق ولم يحدث شيء». الوصف الدقيق يوصل للإصلاح أسرع من «لا يعمل»."], ["الرسالة تشبه جهة حقيقية", "اطلب اسمًا افتراضيًا ونطاقًا مثل school.example، فالنطاقات المنتهية بكلمة example محجوزة للأمثلة ولا يملكها أحد."], ["الطلاب يرون الملف تنزيلًا لا صفحة", "استخدم رابط الصفحة المنشورة بدل ملف HTML."]]}, "chem-lab": {"id": "chem-lab", "n": 7, "title": "معمل كيمياء افتراضي: معايرة حمض بقاعدة", "kind": "practice", "optional": false, "minutes": 30, "summary": "يضيف الطالب القاعدة قطرة قطرة، فيرى لون الكاشف ومنحنى pH يتكوّن أمامه، ثم يحسب التركيز المجهول. وفي العلوم خطوة لا تُترك: تتحقق من الحسابات قبل أن يراه الطلاب.", "before": null, "section": "معامل افتراضية بصفحة HTML", "steps": [{"result": "منحنى بقفزة حادة قرب نقطة التكافؤ، وتقرير جاهز للنسخ.", "text": "اختر عينة، وأضف القاعدة حتى يتغير اللون، وسجّل نقطة النهاية، واحسب التركيز. ثم افتحه بعنوان ينتهي بـ chem-titration-lab.html?teacher لترى مفتاح العينات.", "where": "الحقيبة ← chem-titration-lab.html", "title": "جرّب المثال الجاهز"}, {"result": "صفحة المعمل في المعاينة، ومعها شرح لطريقة حساب pH.", "prompt": "ابنِ لي معملًا افتراضيًا تفاعليًا في صفحة HTML واحدة لمقرر «الكيمياء العامة 1»: معايرة حمض الهيدروكلوريك HCl بهيدروكسيد الصوديوم NaOH.\n\nالإعداد: في الدورق 25.00 mL من HCl مجهول التركيز، وفي السحاحة NaOH تركيزه 0.1000 M.\n- عشر عينات مرقمة بتركيزات مختلفة بين 0.08 و0.12 M، يختار الطالب رقم العينة الذي يعطيه الأستاذ.\n- يختار الطالب الكاشف قبل البدء: فينولفثالين، أو الميثيل البرتقالي، أو أزرق البروموثيمول، ويتغير لون المحلول حسب مدى كل كاشف.\n- أزرار إضافة: 5 و1 و0.1 mL، وقطرة 0.05 mL، مع رسم للسحاحة والدورق، وقراءة السحاحة، وجهاز pH.\n- منحنى pH مقابل الحجم يُرسم مع كل إضافة، وجدول للقراءات.\n- يسجل الطالب نقطة النهاية ثم يحسب التركيز. تُقبل الإجابة ضمن ±2% من التركيز الحقيقي، ومع الخطأ تلميح: هل المشكلة في الحساب أم في نقطة النهاية؟\n- بعد النجاح ثلاثة أسئلة فهم، ثم تقرير بزر نسخ وزر طباعة.\n- مفتاح العينات للأستاذ يظهر فقط حين يُفتح الرابط بهذه الصيغة: lab.html?teacher\n\nاحسب pH بدقة من موازنة الشحنة مع Kw لا بالتقريب، حتى يكون pH عند نقطة التكافؤ 7.00.\nعربية من اليمين لليسار، تعمل على الجوال، بلا مكتبات خارجية.", "where": "Claude ← محادثة جديدة", "title": "اطلب المعمل"}, {"result": "جدول مقارنة. في المثال الجاهز للعينة 1 (التكافؤ عند 23.00 mL) تكون القيم بالترتيب: 1.04، ثم 1.43، ثم 3.98، ثم 7.00، ثم 10.02، ثم 12.11.", "prompt": "تحقق من صحة المعمل علميًا: للعينة 1 احسب pH بيدك عند 0 و10 mL، وعند حجم التكافؤ ناقص 0.05 mL، وعند حجم التكافؤ، وعنده زائد 0.05 mL، وعند 30 mL. قارن ذلك بما تعرضه الصفحة في جدول. ثم تأكد أن لون كل كاشف يتغير داخل مداه الصحيح.", "text": "أنت المسؤول عن صحة المحتوى العلمي. اطلب المقارنة، ثم افحص بنفسك نقطتين على الأقل بالآلة الحاسبة.", "where": "المحادثة نفسها", "title": "تحقق من الكيمياء قبل الطلاب"}, {"result": "اختيار جديد في أعلى الصفحة، ونقطة تكافؤ قاعدية قرابة pH ‏8.7.", "prompt": "أضف خيارًا ثانيًا للتجربة: معايرة حمض الخليك CH₃COOH (Ka = 1.8×10⁻⁵) بالقاعدة نفسها، مع منحنى يُظهر منطقة التنظيم ونقطة نصف التعادل (pH = pKa). أبقِ تجربة HCl كما هي.", "where": "المحادثة نفسها", "title": "وسّعه: حمض ضعيف"}, {"text": "القالب يصلح لأي تجربة: قانون أوم، أو الانتخاب الطبيعي، أو منحنى العرض والطلب. املأ الفراغات وأرسله في محادثة جديدة.", "where": "الحقيبة ← lab-prompt-template.txt", "title": "طبّقه على تخصصك"}], "files": [{"name": "chem-titration-lab.html", "label": "المثال الجاهز: معمل المعايرة بعشر عينات ومفتاح للأستاذ", "size": 24736}, {"name": "lab-prompt-template.txt", "label": "قالب أمر لأي معمل افتراضي في تخصصك", "size": 2077}], "done": ["أكملت معايرة في المثال وحصلت على تقرير", "طلبت معملًا وتحققت من pH في عدة نقاط", "أعرف كيف أرى مفتاح العينات وأوزع أرقامها", "عدّلت القالب لتجربة من تخصصي"], "trouble": [["pH عند نقطة التكافؤ ليس 7", "الحساب تقريبي. اطلب: «احسب pH من موازنة الشحنة مع Kw» كما في الأمر."], ["اللون يتغير بعيدًا عن نقطة التكافؤ", "مدى الكاشف خطأ في الصفحة. اطلب رسم مدى الكاشف شريطًا على المنحنى لتتحقق بعينك."], ["قطرة واحدة غيّرت pH من 4 إلى 10", "هذا صحيح علميًا في معايرة حمض قوي بقاعدة قوية، وهو ما يتعلمه الطالب: الإضافة قطرة قطرة قرب التكافؤ."]]}, "page-like-this": {"id": "page-like-this", "n": 8, "title": "اصنع صفحة HTML مثل هذه الصفحة", "kind": "practice", "optional": false, "minutes": 25, "summary": "هذه الصفحة ملف HTML واحد: دروس بخطوات، وأوامر بزر نسخ، وملفات، وتقدّم محفوظ. تعطي Claude خطة ورشتك أو مقررك فيبني مثلها، ثم ينشرها على GitHub Pages برابط تشاركه.", "before": null, "section": "صفحة مثل هذه", "steps": [{"text": "عنوان، وأقسام، ولكل درس: الهدف، والخطوات، والأمر إن وُجد، والنتيجة المتوقعة. لا يلزم الترتيب ولا الصياغة: Claude يرتبها. ويصلح بدل الخطة عرض الورشة نفسه.", "where": "الحقيبة ← my-workshop-outline.md", "title": "جهّز الخطة"}, {"result": "صفحة في المعاينة تتنقل فيها بين الرئيسية والدروس، وزر النسخ يعمل.", "prompt": "ابنِ لي صفحة HTML واحدة لورشة عنوانها «[العنوان]» من الخطة المرفقة.\n- رئيسية: العنوان، و3 مخرجات، و«قبل أن تبدأ»، وقائمة الدروس مقسمة على الأقسام.\n- صفحة لكل درس: الملخص، ثم خطوات مرقمة. لكل خطوة: مكانها في الواجهة، والأمر في صندوق بزر «انسخ»، والنتيجة المتوقعة.\n- في آخر كل درس: «تكتمل حين» بمربعات اختيار، و«إذا واجهتك مشكلة» بأسئلة تنفتح عند الضغط.\n- شريط تقدم يُحفظ في متصفح الزائر، وزرّا السابق والتالي.\n- عربية من اليمين لليسار، تعمل على الجوال، ملف واحد بلا مكتبات خارجية.", "where": "Claude ← محادثة جديدة ← أرفق الخطة", "title": "اطلب الصفحة"}, {"result": "صفحة بالتصميم نفسه، ومعها مجلد files وحقيبة ZIP.", "prompt": "/workshop-github-page\nابنِ صفحة ورشة من الخطة المرفقة: رئيسية بالمخرجات والأقسام، وصفحة لكل درس فيها الخطوات والأوامر بزر نسخ والملفات و«تكتمل حين» وحلول المشكلات.", "text": "هذه الصفحة بُنيت بمهارة اسمها workshop-github-page تحفظ التصميم والهيكل كما ترى. إن كانت عندك المهارة فاستدعها بالأمر التالي مع الخطة.", "where": "Claude ← محادثة جديدة", "title": "أو استعمل مهارة الصفحة"}, {"text": "تأكد أن الأوامر الطويلة تلتف ولا تخرج عن الشاشة، وأن مربعات «تكتمل حين» تبقى مختارة بعد تحديث الصفحة.", "where": "المعاينة ← نافذة ضيقة أو جوالك", "title": "جرّبها على الجوال"}, {"result": "رابط على صورة username.github.io/repo-name يفتح الصفحة على أي جهاز.", "prompt": "انشر هذه الصفحة على GitHub Pages في حسابي:\n- أنشئ مستودعًا عامًا باسم [اسم-بالإنجليزية-بشرطات]، وارفع الصفحة باسم index.html ومعها مجلد files.\n- فعّل GitHub Pages من الفرع main والمجلد الجذر.\n- افتح الرابط بعد النشر وتأكد أنه يعمل، ثم أعطني الرابط.\nلا تضع في المستودع أي بيانات طلاب.", "text": "المستودع العام يراه الجميع، فكل ما فيه يجب أن يكون افتراضيًا أو مسموحًا بنشره. يعمل Claude في متصفحك الذي سجّلت فيه دخول GitHub، ويطلب موافقتك قبل النشر.", "where": "المحادثة نفسها (ومعك دخول GitHub في المتصفح)", "title": "انشرها برابط، بأمر"}], "files": [{"name": "my-workshop-outline.md", "label": "مثال خطة ورشة (افتراضية) تعطيها لClaude", "size": 1523}], "done": ["عندي صفحة HTML لورشتي أو مقرري تعمل على الحاسوب والجوال", "زر النسخ وحفظ التقدم يعملان", "نشرتها برابط وفتحته من جهاز آخر"], "trouble": [["Claude لا يستطيع إنشاء المستودع", "سجّل الدخول في GitHub في المتصفح نفسه الذي يعمل فيه Claude، ثم اكتب له: أكمل. هو لا يكتب كلمة مرورك."], ["الرابط يعطي 404", "GitHub Pages يحتاج دقيقة أو دقيقتين بعد التفعيل. وتأكد أن اسم الصفحة index.html في جذر المستودع."], ["تعديلاتي لا تظهر", "أضف في آخر الرابط ما يتجاوز النسخة المخزنة في المتصفح، مثل: username.github.io/repo-name/?v=2"]]}}, "videos": {}};
+const KEY = "ai-teaching-workshop-day3-progress-v1";
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem(KEY)) || {done:{}, checks:{}}; } catch(e){ return {done:{}, checks:{}}; } },
+  set(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+};
+let S = store.get();
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const path = w => w.split("←").map(x => `<bdi>${esc(x.trim())}</bdi>`).join(" ← ");
+const fmt = t => { t = Math.round(t); return `${String(Math.floor(t/60)).padStart(2,"0")}:${String(t%60).padStart(2,"0")}`; };
+const L = DATA.order.map(id => DATA.lessons[id]);
+const total = L.length;
+const doneCount = () => L.filter(l => S.done[l.id]).length;
+const lessonMin = l => l.kind === "practice" ? Math.round((DATA.videos[l.id]?.duration || 0)/60) + l.minutes : l.minutes;
+const kindLabel = l => { const v = DATA.videos[l.id]?.file; return l.kind === "practice" ? (v ? "فيديو · تطبيق" : "تطبيق") : (v ? "فيديو" : "قراءة"); };
+const sizeLabel = b => b > 1e6 ? (b/1e6).toFixed(1) + " MB" : Math.max(1, Math.round(b/1e3)) + " KB";
+
+function home(){
+  const dc = doneCount();
+  const mins = L.reduce((a,l) => a + lessonMin(l), 0);
+  const next = L.find(l => !S.done[l.id]) || L[0];
+  const startLbl = dc === 0 ? "ابدأ الدرس الأول ←" : (dc === total ? "راجع الدروس ←" : `أكمل: ${next.title} ←`);
+  let h = `<header class="hero"><div class="wrap">
+    <span class="eyebrow">${esc(DATA.site.eyebrow)}</span>
+    <h1>${esc(DATA.site.title)}</h1>
+    <p class="sub">${esc(DATA.site.subtitle)}</p>
+    <ul class="outs">${DATA.site.outcomes.map(o => `<li>${esc(o)}</li>`).join("")}</ul>
+    <div class="prog"><div class="bar"><i style="width:${dc/total*100}%"></i></div><span>أكملت ${dc} من ${total}</span></div>
+    <div class="btns"><a class="btn" href="#${next.id}">${esc(startLbl)}</a>${DATA.site.kit ? `<a class="btn ghost" href="${esc(DATA.site.kit[0])}" download>⬇ ${esc(DATA.site.kit[1])}</a>` : ""}</div>
+    <div class="meta">${total >= 3 && total <= 10 ? total + " دروس" : total + " درسًا"} · نحو ${Math.floor(mins/60)} س ${mins%60} د · يُحفظ تقدّمك في هذا المتصفح</div>
+  </div></header><main class="wrap">
+  <section class="card"><h2>قبل أن تبدأ</h2><ol class="nums">${DATA.site.before.map((b,i) => `<li><span class="n">${ar(i+1)}</span><div><b>${esc(b[0])}</b> ${esc(b[1])}</div></li>`).join("")}</ol></section>`;
+  for (const [sec, ids] of DATA.sections){
+    h += `<h2 class="sec">${esc(sec)}</h2><ul class="lessons">`;
+    for (const id of ids){
+      const l = DATA.lessons[id];
+      h += `<li class="${S.done[id] ? "done" : ""}"><a href="#${id}"><span class="ln">${S.done[id] ? "✓" : l.n}</span>
+        <span class="lt"><b>${esc(l.title)}</b><span>${kindLabel(l)}${l.optional ? `<span class="opt">اختياري</span>` : ""}</span></span>
+        <span class="dur">≈ ${lessonMin(l)} د</span></a></li>`;
+    }
+    h += `</ul>`;
+  }
+  h += `</main>`;
+  $("#app").innerHTML = h;
+  document.title = DATA.site.title;
+}
+
+function lesson(id){
+  const l = DATA.lessons[id]; const v = DATA.videos[id] || {};
+  const i = DATA.order.indexOf(id);
+  const prev = DATA.order[i-1], next = DATA.order[i+1];
+  const dc = doneCount();
+  let h = `<div class="topbar"><div class="wrap"><a href="#">→ كل الدروس</a><div class="bar"><i style="width:${dc/total*100}%"></i></div><span class="cnt">${dc} من ${total}</span></div></div>
+  <main class="wrap"><div class="lhead"><div class="kicker">الدرس ${l.n} · ${esc(l.section)}${l.optional ? ` · اختياري` : ""}</div>
+  <h1>${esc(l.title)}</h1><p>${esc(l.summary)}</p>${l.before ? `<div class="pre"><b>قبل أن تبدأ ·</b> ${esc(l.before)}</div>` : ""}</div>`;
+  // watch
+  let bn = 0; const B = () => ar(++bn);
+  if (v.file) h += `<section class="block"><div class="bh"><span class="n">${B()}</span><h2>شاهد</h2><span class="dur">≈ ${Math.max(1, Math.round((v.duration||0)/60))} د</span></div>
+    <div class="vid"><video id="vid" controls preload="metadata" playsinline poster="${esc(v.poster||"")}" src="${esc(v.file||"")}"></video></div>
+    <div class="chap"><div class="vt">${esc(l.title)} <span style="font-weight:400;color:var(--muted);font-size:14px;direction:ltr;display:inline-block">${fmt(v.duration||0)}</span></div>
+    ${(v.chapters||[]).map(c => `<button data-t="${c[0]}"><span>${fmt(c[0])}</span>${esc(c[1])}</button>`).join("")}
+    <details><summary>نص الفيديو</summary><div class="tr">${(v.transcript||[]).map(t => `<p>${esc(t)}</p>`).join("")}</div></details></div></section>`;
+  else h += `<video id="vid" hidden></video>`;
+  // apply
+  h += `<section class="block"><div class="bh"><span class="n">${B()}</span><h2>${l.kind === "practice" ? "طبّق" : "ابدأ"}</h2>${l.kind === "practice" ? `<span class="dur">≈ ${l.minutes} د</span>` : ""}</div>`;
+  l.steps.forEach((s, k) => {
+    h += `<div class="step"><h3>${ar(k+1)}. ${esc(s.title)}</h3><div class="where">${path(s.where)}</div>${s.text ? `<p>${esc(s.text)}</p>` : ""}`;
+    if (s.prompt) h += `<div class="pbox"><div class="pbar"><b>${s.title === "أضف التعليمات" ? "نص التعليمات" : "نص الأمر"}</b><button class="copy" data-k="${k}">انسخ ${s.title === "أضف التعليمات" ? "التعليمات" : "الأمر"}</button></div><pre>${esc(s.prompt)}</pre></div>`;
+    if (s.result) h += `<div class="res"><b>النتيجة المتوقعة:</b>${esc(s.result)}</div>`;
+    h += `</div>`;
+  });
+  h += `</section>`;
+  if (l.files.length) {
+    h += `<section class="block"><div class="bh"><span class="n">${B()}</span><h2>ملفات الدرس</h2></div><div class="files">${l.files.map(f => `<a href="files/${esc(f.name)}" download><span class="ext">${esc(f.name.split(".").pop().toUpperCase())}</span><span>${esc(f.label)}</span><span class="fn">${esc(f.name)} · ${sizeLabel(f.size)}</span></a>`).join("")}</div></section>`;
+  }
+  const ck = S.checks[id] || {};
+  h += `<section class="block"><div class="bh"><h2>تكتمل حين</h2></div><ul class="checks">${l.done.map((d,k) => `<li><label><input type="checkbox" data-c="${k}" ${ck[k] ? "checked" : ""}><span>${esc(d)}</span></label></li>`).join("")}</ul></section>`;
+  if (l.trouble.length) h += `<section class="block trouble"><div class="bh"><h2>إذا واجهتك مشكلة</h2></div>${l.trouble.map(t => `<details><summary>${esc(t[0])}</summary><p>${esc(t[1])}</p></details>`).join("")}</section>`;
+  h += `<div class="nav">${prev ? `<a class="btn sec2" href="#${prev}">→ السابق</a>` : `<a class="btn sec2" href="#">→ كل الدروس</a>`}
+    <button class="btn" id="finish">${next ? "أنهيت الدرس · التالي ←" : "أنهيت الورشة ✓"}</button></div></main>`;
+  $("#app").innerHTML = h;
+  document.title = `${l.title} · ${DATA.site.title}`;
+  window.scrollTo(0, 0);
+  const vid = $("#vid");
+  document.querySelectorAll(".chap button").forEach(b => b.addEventListener("click", () => { vid.currentTime = +b.dataset.t; vid.play(); }));
+  vid.addEventListener("timeupdate", () => {
+    let cur = null; document.querySelectorAll(".chap button").forEach(b => { b.classList.remove("on"); if (vid.currentTime >= +b.dataset.t) cur = b; });
+    if (cur) cur.classList.add("on");
+  });
+  document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+    const txt = l.steps[+b.dataset.k].prompt;
+    try { await navigator.clipboard.writeText(txt); }
+    catch(e){ const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch(_){} ta.remove(); }
+    const old = b.textContent; b.textContent = "نُسخ ✓"; b.classList.add("ok"); setTimeout(() => { b.textContent = old; b.classList.remove("ok"); }, 1800);
+  }));
+  document.querySelectorAll(".checks input").forEach(c => c.addEventListener("change", () => {
+    S.checks[id] = S.checks[id] || {}; S.checks[id][c.dataset.c] = c.checked; store.set(S);
+  }));
+  $("#finish").addEventListener("click", () => { S.done[id] = true; store.set(S); location.hash = next ? next : ""; if (!next) home(); });
+}
+
+function route(){
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (id && DATA.lessons[id]) lesson(id); else home();
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
