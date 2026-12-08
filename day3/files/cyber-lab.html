@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المعمل الافتراضي: أساسيات الأمن السيبراني</title>
+<style>
+:root{--navy:#0A1730;--navy2:#13254A;--teal:#0E7C86;--green:#2E9E5B;--mint:#E6F5EC;--red:#C0392B;--rose:#FDECEA;--amber:#FFF6E0;--bg:#F4F6FA;--line:#DDE3EC;--ink:#1E2633;--muted:#5A6473}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px}
+bdi{unicode-bidi:isolate}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+header{background:radial-gradient(circle at 12% 0%,#1C3A6E 0,var(--navy) 60%);color:#fff;padding:26px 0 0}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+.eyebrow{display:inline-block;background:rgba(92,208,139,.16);color:#86E6AE;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:600}
+h1{font-size:clamp(24px,4.2vw,34px);margin:10px 0 4px;line-height:1.3}
+header p{margin:0 0 14px;opacity:.85}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-top:6px}
+.tab{flex:none;background:rgba(255,255,255,.08);color:#fff;border:0;border-radius:12px 12px 0 0;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;display:flex;gap:8px;align-items:center}
+.tab.on{background:var(--bg);color:var(--navy)}
+.tab .dot{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.2);font-size:12px;display:flex;align-items:center;justify-content:center}
+.tab.on .dot{background:var(--navy);color:#fff}
+.tab.ok .dot{background:#2E9E5B;color:#fff}
+main{padding:22px 0 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.card h2{margin:0 0 6px;font-size:21px;color:var(--navy)}
+.goal{background:var(--mint);border-radius:10px;padding:8px 12px;font-size:15px;color:#14532D;margin:8px 0 0}
+.muted{color:var(--muted);font-size:14px}
+.score{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 0}
+.pill{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600}
+button.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+button.btn.green{background:var(--green)}
+button.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+button.btn:disabled{opacity:.45;cursor:default}
+/* mail */
+.mail{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.mhead{background:#F7F9FC;border-bottom:1px solid var(--line);padding:12px 16px;font-size:15px}
+.mhead div{margin:2px 0}
+.mbody{padding:16px 18px;font-size:16px}
+.flag{cursor:pointer;border-radius:6px;padding:1px 3px;transition:background .15s}
+.flag:hover{background:#FFF3C4}
+.flag.found{background:var(--rose);outline:2px solid var(--red);outline-offset:1px}
+.mbody a.fake{color:#1a5fd0;text-decoration:underline;cursor:pointer}
+.attach{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin-top:6px;background:#FAFBFD}
+.hover-url{display:none;position:fixed;bottom:0;left:0;background:#222;color:#fff;font-size:13px;padding:4px 10px;border-top-right-radius:8px;direction:ltr;z-index:9}
+.found-list{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.found-list li{background:var(--rose);border-right:4px solid var(--red);border-radius:8px;padding:8px 12px;font-size:15px}
+.toast{position:fixed;bottom:18px;right:50%;transform:translateX(50%);background:var(--navy);color:#fff;border-radius:10px;padding:8px 16px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:10}
+.toast.show{opacity:1}
+.q{margin-top:14px}
+.q p{font-weight:600;margin:0 0 8px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:right;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer}
+.opts button.right{background:var(--mint);border-color:var(--green)}
+.opts button.wrong{background:var(--rose);border-color:var(--red)}
+.opts button:disabled{color:var(--ink);cursor:default}
+.fb{margin-top:8px;font-size:15px}
+/* password */
+.pwrow{display:flex;gap:8px;flex-wrap:wrap}
+.pwrow input{flex:1;min-width:200px;font:inherit;font-size:18px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;direction:ltr;text-align:left}
+.meter{height:12px;background:var(--bg);border-radius:99px;overflow:hidden;margin:12px 0 6px;border:1px solid var(--line)}
+.meter i{display:block;height:100%;width:0;transition:width .25s,background .25s}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:20px;color:var(--navy)}
+.stat span{font-size:13px;color:var(--muted)}
+.tips{margin:10px 0 0;padding-right:20px;font-size:15px}
+.tips li.bad{color:var(--red)}
+.tips li.good{color:var(--green)}
+/* caesar */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+textarea,input[type=text]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+textarea.en,.en{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;letter-spacing:.5px}
+.out{background:#0E1A2E;color:#8EF0B5;border-radius:10px;padding:12px;min-height:58px;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+.range{display:flex;align-items:center;gap:10px;margin:10px 0}
+.range input{flex:1}
+.cipher{font-size:20px;background:#0E1A2E;color:#FFD479;border-radius:10px;padding:12px;direction:ltr;text-align:center;font-family:ui-monospace,Consolas,monospace;letter-spacing:2px}
+.brute{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;margin-top:10px;max-height:260px;overflow:auto;padding:2px}
+.brute div{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;background:var(--bg);border-radius:8px;padding:5px 8px}
+.brute div b{color:var(--teal);margin-right:6px}
+/* report */
+.rep{background:var(--bg);border-radius:12px;padding:14px 16px;white-space:pre-wrap;font-size:15px}
+.done-badge{display:inline-block;background:var(--mint);color:#14532D;border-radius:8px;padding:2px 10px;font-weight:700;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 30px}
+@media (max-width:700px){.grid2{grid-template-columns:1fr}}
+@media print{header .tabs,button,.no-print{display:none!important}body{background:#fff}.card{border:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="eyebrow">معمل افتراضي · مثال جاهز (كل الأسماء والنطاقات افتراضية)</span>
+    <h1>المعمل الافتراضي: أساسيات الأمن السيبراني</h1>
+    <p>ثلاث محطات: اكتشف رسالة التصيّد، ثم اختبر قوة كلمة المرور، ثم اكسر تشفير قيصر. في النهاية تقرير تنسخه أو تطبعه.</p>
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<div class="hover-url" id="hoverUrl"></div>
+<div class="toast" id="toast"></div>
+<footer>لا ترسل هذه الصفحة أي بيانات إلى أي مكان: كل شيء يعمل داخل متصفحك.</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const startedAt = Date.now();
+const S = { tab: 0, flags: new Set(), misses: 0, mailQ: null, pwBest: 0, pwQ: null, key: null, keyTries: 0, cQ: null, name: "", reflect: "" };
+const STATIONS = ["رسالة مشبوهة", "قوة كلمة المرور", "تشفير قيصر", "التقرير"];
+
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 1800); }
+
+/* ---------------- station 1: phishing ---------------- */
+const FLAGS = {
+  sender: "عنوان المرسل لا ينتهي بنطاق الجامعة الرسمي (nukhba.example) بل بنطاق يشبهه: nukhba-mail-verify.example. المحتالون يقلّدون الاسم الظاهر ويغيّرون النطاق.",
+  subject: "التهديد والاستعجال («خلال 24 ساعة») حيلة نفسية لتتصرف قبل أن تفكر. الجهات الرسمية لا توقف حسابك بهذه الطريقة.",
+  greeting: "تحية عامة («عزيزي المستخدم») بدل اسمك: الرسالة مرسلة لآلاف الأشخاص دفعة واحدة.",
+  link: "النص الظاهر للرابط يختلف عن العنوان الحقيقي. مرّر المؤشر فوقه (أو اضغط عليه مطولًا في الجوال) لترى أنه يذهب إلى nukhba-mail-verify.example وليس إلى بريد الجامعة.",
+  password: "لا تطلب أي جهة موثوقة كلمة مرورك في رسالة أو نموذج يصلك بالبريد. تقنية المعلومات لا تحتاج كلمة مرورك أبدًا.",
+  attach: "اسم المرفق ينتهي بامتدادين: الظاهر PDF والحقيقي EXE، أي برنامج تنفيذي متنكر في صورة مستند. الامتداد المزدوج علامة شائعة على البرمجيات الخبيثة."
+};
+const FLAG_ORDER = ["sender","subject","greeting","link","password","attach"];
+
+function mailView(){
+  const n = S.flags.size, tot = FLAG_ORDER.length;
+  return `<div class="card"><h2>المحطة 1: اكتشف علامات التصيّد</h2>
+  <p class="muted">وصلتك الرسالة التالية. اضغط على كل جزء تراه مشبوهًا. فيها ${tot} علامات، والضغط على جزء سليم يُحسب محاولة خاطئة.</p>
+  <div class="goal">الهدف: تجد العلامات الست، ثم تختار التصرف الصحيح.</div>
+  <div class="score"><span class="pill">وجدت ${n} من ${tot}</span><span class="pill">محاولات خاطئة: ${S.misses}</span></div></div>
+  <div class="mail" id="mail">
+    <div class="mhead">
+      <div><b>من:</b> <span class="safe">دعم البريد الجامعي</span> <span class="flag ${S.flags.has("sender")?"found":""}" data-f="sender"><span class="ltr">&lt;support@nukhba-mail-verify.example&gt;</span></span></div>
+      <div><b>إلى:</b> <span class="safe">أنت</span></div>
+      <div><b>الموضوع:</b> <span class="flag ${S.flags.has("subject")?"found":""}" data-f="subject">⚠ عاجل: سيتم إيقاف بريدك الجامعي خلال 24 ساعة</span></div>
+    </div>
+    <div class="mbody">
+      <p><span class="flag ${S.flags.has("greeting")?"found":""}" data-f="greeting">عزيزي المستخدم،</span></p>
+      <p class="safe">رصدت أنظمتنا محاولات دخول غير معتادة إلى حسابك في جامعة النخبة (افتراضية). حفاظًا على أمان بياناتك يلزم التحقق من الحساب.</p>
+      <p><span class="safe">للتحقق اضغط على الرابط التالي:</span> <a class="fake flag ${S.flags.has("link")?"found":""}" data-f="link" data-url="http://nukhba-mail-verify.example/login.php">https://mail.nukhba.example/verify</a></p>
+      <p><span class="flag ${S.flags.has("password")?"found":""}" data-f="password">ثم أدخل اسم المستخدم وكلمة المرور الحالية لتأكيد ملكيتك للحساب.</span></p>
+      <p class="safe">مع تحيات فريق الدعم الفني</p>
+      <span class="attach flag ${S.flags.has("attach")?"found":""}" data-f="attach">📎 <span class="ltr">Account_Update.pdf.exe</span> <span class="muted ltr">(312 KB)</span></span>
+    </div>
+  </div>
+  ${n ? `<div class="card" style="margin-top:16px"><h2>ما وجدته</h2><ul class="found-list">${FLAG_ORDER.filter(f => S.flags.has(f)).map(f => `<li>${esc(FLAGS[f])}</li>`).join("")}</ul></div>` : ""}
+  ${n === tot ? quiz("mailQ", "وصلتك هذه الرسالة فعلًا. ما التصرف الصحيح؟", [
+      "أضغط الرابط وأتحقق بسرعة قبل أن يُوقف الحساب",
+      "أرد على الرسالة وأسأل هل هي حقيقية",
+      "لا أضغط شيئًا، وأبلغ تقنية المعلومات من القناة الرسمية، ثم أحذفها",
+      "أعيد توجيهها لزملائي ليحذروا"], 2,
+      "صحيح: لا تتفاعل مع الرسالة نفسها. القناة الرسمية (بوابة الدعم أو رقم تقنية المعلومات المعروف لديك) هي الطريق الآمن.",
+      "ليس هذا. الرد أو الضغط أو إعادة التوجيه يتفاعل مع الرسالة نفسها. الأسلم أن تبلغ عبر القناة الرسمية وتحذفها.") : ""}`;
+}
+
+function bindMail(){
+  document.querySelectorAll("#mail .flag").forEach(el => el.addEventListener("click", e => {
+    e.preventDefault(); e.stopPropagation();
+    const f = el.dataset.f;
+    if (!S.flags.has(f)) { S.flags.add(f); toast("أحسنت: علامة تصيّد ✓"); render(); }
+  }));
+  document.querySelectorAll("#mail .safe").forEach(el => el.addEventListener("click", e => {
+    e.stopPropagation(); S.misses++; toast("هذا الجزء سليم. ابحث في مكان آخر"); render();
+  }));
+  const a = document.querySelector("#mail a.fake"), hu = $("#hoverUrl");
+  if (a) {
+    a.addEventListener("mouseenter", () => { hu.textContent = a.dataset.url; hu.style.display = "block"; });
+    a.addEventListener("mouseleave", () => { hu.style.display = "none"; });
+  }
+}
+
+/* ---------------- station 2: password ---------------- */
+const COMMON = ["123456","123456789","12345678","password","qwerty","111111","123123","abc123","password1","iloveyou","admin","welcome","000000","1234567890","Aa123456","P@ssw0rd","p@ssw0rd","qwerty123","1q2w3e4r","Passw0rd","letmein","football","monkey","dragon","sunshine","123321","654321","qwertyuiop","zaq12wsx","asdfgh"];
+function analyze(pw){
+  let pool = 0;
+  const has = { lower:/[a-z]/.test(pw), upper:/[A-Z]/.test(pw), digit:/[0-9]/.test(pw), sym:/[^A-Za-z0-9\u0600-\u06FF\s]/.test(pw), ar:/[\u0600-\u06FF]/.test(pw), space:/\s/.test(pw) };
+  if (has.lower) pool += 26; if (has.upper) pool += 26; if (has.digit) pool += 10; if (has.sym) pool += 33; if (has.ar) pool += 36; if (has.space) pool += 1;
+  let bits = pw.length ? pw.length * Math.log2(Math.max(pool, 2)) : 0;
+  const common = COMMON.some(c => c.toLowerCase() === pw.toLowerCase());
+  if (common) bits = Math.min(bits, 10);
+  if (/(.)\1{2,}/.test(pw)) bits -= 8;
+  if (/(0123|1234|2345|3456|4567|5678|6789|abcd|bcde|qwer|asdf)/i.test(pw)) bits -= 10;
+  if (/(19|20)\d{2}/.test(pw)) bits -= 6;
+  bits = Math.max(0, bits);
+  const seconds = Math.pow(2, bits) / 2 / 1e10;
+  return { bits, pool, seconds, common };
+}
+function human(s){
+  if (s < 1) return "أقل من ثانية";
+  const units = [["قرن", 3153600000], ["سنة", 31536000], ["يوم", 86400], ["ساعة", 3600], ["دقيقة", 60], ["ثانية", 1]];
+  if (s > 3153600000 * 1e6) return "أكثر من مليون قرن";
+  for (const [u, v] of units) if (s >= v) { const n = s / v; return `${n >= 100 ? Math.round(n).toLocaleString("en-US") : n.toLocaleString("en-US", {maximumFractionDigits:1})} ${u}`; }
+}
+function level(bits){
+  if (bits < 28) return ["ضعيفة جدًا", "#C0392B", 12];
+  if (bits < 45) return ["ضعيفة", "#E67E22", 32];
+  if (bits < 60) return ["متوسطة", "#D4AC0D", 55];
+  if (bits < 80) return ["قوية", "#2E9E5B", 80];
+  return ["قوية جدًا", "#1E7D47", 100];
+}
+function pwView(){
+  return `<div class="card"><h2>المحطة 2: كم تصمد كلمة المرور؟</h2>
+  <p class="muted">اكتب كلمة مرور تجريبية، وشاهد كم يحتاج مهاجم لتخمينها. <b>لا تكتب كلمة مرورك الحقيقية</b> (الصفحة لا ترسل شيئًا، لكنها عادة جيدة).</p>
+  <div class="goal">الهدف: كلمة مرور تصمد أكثر من 100 سنة وتستطيع تذكرها. جرّب عبارة من أربع كلمات بينها شرطات.</div>
+  <div class="pwrow" style="margin-top:12px"><input id="pw" type="password" autocomplete="off" placeholder="اكتب هنا"><button class="btn ghost" id="show">إظهار</button></div>
+  <div class="meter"><i id="bar"></i></div><div id="lvl" style="font-weight:700"></div>
+  <div class="stats">
+    <div class="stat"><b id="time">—</b><span>وقت الكسر بمعدل 10 مليارات تخمين في الثانية</span></div>
+    <div class="stat"><b id="bits">—</b><span>قوة تقديرية (بت)</span></div>
+    <div class="stat"><b id="len">—</b><span>عدد الأحرف · حجم مجموعة الرموز</span></div>
+  </div>
+  <p class="muted" style="margin:8px 0 0">تقدير مبسّط يفترض أن المهاجم يخمّن رموزًا عشوائية. الكلمات المشهورة والجمل المعروفة أضعف من الرقم الظاهر، فاختر كلمات لا رابط بينها.</p>
+  <ul class="tips" id="tips"></ul>
+  <div class="score"><span class="pill" id="best">أفضل نتيجة: ${S.pwBest ? human(Math.pow(2,S.pwBest)/2/1e10) : "—"}</span>${S.pwBest >= 66 ? `<span class="done-badge">حققت الهدف ✓</span>` : ""}</div></div>
+  ${S.pwBest >= 66 ? quiz("pwQ", "أي العوامل يرفع قوة كلمة المرور أكثر من غيره؟", ["استبدال a بالرمز @","طول كلمة المرور","إضافة رقم في آخرها","كتابة أول حرف كبيرًا"], 1,
+     "صحيح: كل حرف إضافي يضاعف عدد الاحتمالات عدة مرات. أما الاستبدالات المتوقعة مثل @ بدل a فيعرفها المهاجم ويجربها.",
+     "ليس هذا. المهاجمون يجربون هذه الحيل أولًا. الطول هو ما يضاعف عدد الاحتمالات.") : ""}`;
+}
+function bindPw(){
+  const inp = $("#pw");
+  const upd = () => {
+    const pw = inp.value, a = analyze(pw), [lbl, col, w] = level(a.bits);
+    $("#bar").style.width = pw ? w + "%" : "0"; $("#bar").style.background = col;
+    $("#lvl").textContent = pw ? lbl : ""; $("#lvl").style.color = col;
+    $("#time").textContent = pw ? human(a.seconds) : "—";
+    $("#bits").textContent = pw ? Math.round(a.bits) : "—";
+    $("#len").textContent = pw ? `${pw.length} · ${a.pool}` : "—";
+    $("#tips").innerHTML = pw ? (analyzeNotes(pw).map(([c,t]) => `<li class="${c}">${esc(t)}</li>`).join("") || `<li class="good">لا ملاحظات سلبية.</li>`) : "";
+    if (a.bits > S.pwBest && !a.common) { const before = S.pwBest; S.pwBest = a.bits; $("#best").textContent = "أفضل نتيجة: " + human(Math.pow(2,S.pwBest)/2/1e10); if (before < 66 && S.pwBest >= 66) { toast("حققت الهدف ✓"); render(true); $("#pw").focus(); } }
+  };
+  inp.addEventListener("input", () => { S.pwCur = inp.value; upd(); });
+  if (S.pwCur) { inp.value = S.pwCur; upd(); }
+  $("#show").addEventListener("click", () => { inp.type = inp.type === "password" ? "text" : "password"; $("#show").textContent = inp.type === "password" ? "إظهار" : "إخفاء"; });
+}
+function analyzeNotes(pw){
+  // same rules as analyze(), returned as notes
+  const out = [];
+  const common = COMMON.some(c => c.toLowerCase() === pw.toLowerCase());
+  if (common) out.push(["bad", "كلمة مرور شائعة: موجودة في قوائم التخمين الأولى، فتُكسر فورًا."]);
+  if (/(.)\1{2,}/.test(pw)) out.push(["bad", "تكرار الحرف نفسه ثلاث مرات أو أكثر يسهّل التخمين."]);
+  if (/(0123|1234|2345|3456|4567|5678|6789|abcd|bcde|qwer|asdf)/i.test(pw)) out.push(["bad", "تسلسل متوقع (1234 أو abcd أو qwer) من أول ما يجربه المهاجم."]);
+  if (/(19|20)\d{2}/.test(pw)) out.push(["bad", "سنة (مثل 1990 أو 2024) غالبًا تاريخ ميلاد أو حدث: سهلة التخمين."]);
+  if (pw.length < 12) out.push(["bad", `الطول ${pw.length} أحرف. اجعلها 12 على الأقل: الطول أهم عامل.`]);
+  const kinds = [/[a-z]/,/[A-Z]/,/[0-9]/,/[^A-Za-z0-9؀-ۿ\s]/,/[؀-ۿ]/].filter(r => r.test(pw)).length;
+  if (kinds < 2 && pw.length < 16) out.push(["bad", "نوع واحد من الرموز فقط. نوّع، أو اجعلها أطول بكثير."]);
+  if (pw.length >= 16) out.push(["good", "طول ممتاز."]);
+  if ((pw.match(/[-_ .]/g) || []).length >= 3 && pw.length >= 16) out.push(["good", "عبارة مرور من عدة كلمات: قوية وسهلة التذكر."]);
+  return out;
+}
+
+/* ---------------- station 3: caesar ---------------- */
+const shift = (t, k) => t.replace(/[A-Za-z]/g, ch => { const b = ch <= "Z" ? 65 : 97; return String.fromCharCode((ch.charCodeAt(0) - b + k + 26) % 26 + b); });
+const SECRET = "PATCH YOUR SYSTEM BEFORE FRIDAY", SECRET_KEY = 7, CIPHER = shift(SECRET, SECRET_KEY);
+function caesarView(){
+  return `<div class="card"><h2>المحطة 3: تشفير قيصر وكسره</h2>
+  <p class="muted">تشفير قيصر يزيح كل حرف إنجليزي عددًا ثابتًا من المواقع (المفتاح). جرّبه أولًا، ثم اكسر رسالة لا تعرف مفتاحها.</p>
+  <div class="goal">الهدف: تجد مفتاح الرسالة المشفرة بتجربة كل المفاتيح (هجوم القوة الغاشمة).</div></div>
+  <div class="card"><h2 style="font-size:18px">أ. جرّب التشفير</h2>
+  <div class="grid2"><div><label class="muted">النص الأصلي (بالإنجليزية)</label><textarea id="plain" class="en" rows="3">MEET ME IN LAB 3</textarea></div>
+  <div><label class="muted">النص المشفر</label><div class="out" id="enc"></div></div></div>
+  <div class="range"><span>المفتاح</span><input type="range" id="k" min="1" max="25" value="3"><b id="kv" class="ltr">3</b></div></div>
+  <div class="card"><h2 style="font-size:18px">ب. اكسر هذه الرسالة</h2>
+  <p class="muted">اعترضت هذه الرسالة المشفرة. اضغط «جرّب كل المفاتيح»، وابحث عن السطر المفهوم، ثم اكتب مفتاحه.</p>
+  <div class="cipher">${CIPHER}</div>
+  <p><button class="btn" id="brute">جرّب كل المفاتيح (25 مفتاحًا)</button></p>
+  <div class="brute" id="bruteOut" ${S.showBrute ? "" : "hidden"}></div>
+  <div class="pwrow" style="margin-top:12px"><input type="text" id="guess" class="en" style="max-width:160px" placeholder="المفتاح" inputmode="numeric" value="${S.key ?? ""}"><button class="btn green" id="check">تحقق</button></div>
+  <div class="fb" id="kfb">${S.key === SECRET_KEY ? `<span class="done-badge">صحيح ✓ المفتاح ${SECRET_KEY}، والرسالة: ${SECRET}</span>` : ""}</div></div>
+  ${S.key === SECRET_KEY ? quiz("cQ", "لماذا يُعد تشفير قيصر ضعيفًا؟", ["لأنه يستخدم الحروف الإنجليزية فقط","لأن عدد المفاتيح الممكنة 25 فقط، فتُجرَّب كلها في ثوانٍ","لأن النص المشفر أطول من الأصلي","لأنه يحتاج إنترنت ليعمل"], 1,
+     "صحيح: مساحة المفاتيح صغيرة جدًا. التشفير الحديث (مثل AES-256) فيه 2^256 مفتاحًا، فلا يمكن تجربتها كلها.",
+     "ليس هذا. تذكّر ما فعلته للتو: جرّبت كل المفاتيح في ضغطة زر.") : ""}`;
+}
+function bindCaesar(){
+  const upd = () => { const k = +$("#k").value; $("#kv").textContent = k; $("#enc").textContent = shift($("#plain").value, k); };
+  $("#plain").addEventListener("input", upd); $("#k").addEventListener("input", upd); upd();
+  const fill = () => { $("#bruteOut").innerHTML = Array.from({length:25}, (_, i) => `<div><b>${i+1}</b>${esc(shift(CIPHER, -(i+1)))}</div>`).join(""); };
+  if (S.showBrute) fill();
+  $("#brute").addEventListener("click", () => { S.showBrute = true; $("#bruteOut").hidden = false; fill(); });
+  $("#check").addEventListener("click", () => {
+    const g = parseInt($("#guess").value.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)), 10);
+    S.keyTries++;
+    if (g === SECRET_KEY) { S.key = g; toast("كسرت التشفير ✓"); render(); }
+    else { $("#kfb").innerHTML = `<span style="color:var(--red)">ليس هذا المفتاح. ابحث في القائمة عن السطر الذي يكوّن جملة إنجليزية مفهومة.</span>`; }
+  });
+}
+
+/* ---------------- quiz helper ---------------- */
+function quiz(key, q, opts, right, okMsg, noMsg){
+  const ans = S[key];
+  return `<div class="card q"><p>${esc(q)}</p><div class="opts" data-q="${key}">${opts.map((o,i) => `<button data-i="${i}" class="${ans != null ? (i === right ? "right" : (i === ans ? "wrong" : "")) : ""}" ${ans === right ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>
+  ${ans != null ? `<div class="fb">${ans === right ? "✓ " + esc(okMsg) : esc(noMsg)}</div>` : ""}
+  ${ans === right && S.tab < 3 ? `<p style="margin-top:12px"><button class="btn green" data-next>المحطة التالية ←</button></p>` : ""}</div>`;
+}
+function bindQuiz(){
+  document.querySelectorAll(".opts").forEach(box => box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    const key = box.dataset.q; const prev = S[key];
+    S[key] = +b.dataset.i; S[key + "_tries"] = (S[key + "_tries"] || 0) + (prev === undefined || prev !== S[key] ? 1 : 0);
+    render(true);
+  })));
+  const nx = document.querySelector("[data-next]"); if (nx) nx.addEventListener("click", () => { S.tab++; render(); });
+}
+
+/* ---------------- report ---------------- */
+const RIGHT = { mailQ: 2, pwQ: 1, cQ: 1 };
+const stationDone = i => [S.flags.size === 6 && S.mailQ === 2, S.pwBest >= 66 && S.pwQ === 1, S.key === SECRET_KEY && S.cQ === 1][i];
+function reportText(){
+  const mins = Math.max(1, Math.round((Date.now() - startedAt) / 60000));
+  const today = new Date().toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { year:"numeric", month:"long", day:"numeric" });
+  return `تقرير المعمل الافتراضي: أساسيات الأمن السيبراني
+الطالب: ${S.name || "—"}    التاريخ: ${today}    مدة العمل: ${mins} دقيقة
+
+المحطة 1 · رسالة التصيّد: وجد ${S.flags.size} من 6 علامات، بمحاولات خاطئة: ${S.misses}. التصرف الصحيح: ${S.mailQ === 2 ? "نعم" : "لم يكتمل"} (عدد المحاولات: ${S.mailQ_tries || 0}).
+المحطة 2 · كلمة المرور: أفضل كلمة مرور تصمد ${S.pwBest ? human(Math.pow(2,S.pwBest)/2/1e10) : "—"}. سؤال الطول: ${S.pwQ === 1 ? "صحيح" : "لم يكتمل"}.
+المحطة 3 · تشفير قيصر: ${S.key === SECRET_KEY ? "كسر الرسالة بالمفتاح " + SECRET_KEY : "لم يكسر الرسالة"} (محاولات التحقق: ${S.keyTries}). سؤال الضعف: ${S.cQ === 1 ? "صحيح" : "لم يكتمل"}.
+
+المحطات المكتملة: ${[0,1,2].filter(stationDone).length} من 3
+
+ما أهم شيء تعلمته، وكيف ستطبقه؟
+${S.reflect || "—"}`;
+}
+function reportView(){
+  return `<div class="card"><h2>التقرير</h2>
+  <p class="muted">اكتب اسمك وتأملك، ثم انسخ التقرير وسلّمه حسب طلب الأستاذ (مثلًا في واجب على Blackboard)، أو اطبعه.</p>
+  <div class="grid2"><div><label class="muted">الاسم</label><input type="text" id="nm" value="${esc(S.name)}"></div><div></div></div>
+  <label class="muted" style="display:block;margin-top:10px">ما أهم شيء تعلمته، وكيف ستطبقه؟ (سطران أو ثلاثة)</label><textarea id="rf" rows="3">${esc(S.reflect)}</textarea>
+  <div class="rep" id="rep" style="margin-top:14px"></div>
+  <p class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn green" id="cp">انسخ التقرير</button><button class="btn ghost" id="pr">اطبع</button></p></div>`;
+}
+function bindReport(){
+  const upd = () => { S.name = $("#nm").value; S.reflect = $("#rf").value; $("#rep").textContent = reportText(); updTabs(); };
+  $("#nm").addEventListener("input", upd); $("#rf").addEventListener("input", upd); upd();
+  $("#cp").addEventListener("click", async () => {
+    const t = reportText();
+    try { await navigator.clipboard.writeText(t); } catch(e){ const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(_){} ta.remove(); }
+    toast("نُسخ التقرير ✓");
+  });
+  $("#pr").addEventListener("click", () => window.print());
+}
+
+/* ---------------- shell ---------------- */
+function updTabs(){
+  $("#tabs").innerHTML = STATIONS.map((t,i) => `<button class="tab ${S.tab === i ? "on" : ""} ${i < 3 && stationDone(i) ? "ok" : ""}" data-t="${i}"><span class="dot">${i < 3 && stationDone(i) ? "✓" : i+1}</span>${t}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { S.tab = +b.dataset.t; render(); }));
+}
+function render(keepScroll){
+  const y = window.scrollY;
+  updTabs();
+  $("#main").innerHTML = [mailView, pwView, caesarView, reportView][S.tab]();
+  [bindMail, bindPw, bindCaesar, bindReport][S.tab]();
+  bindQuiz();
+  if (keepScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
+}
+render();
+</script>
+</body>
+</html>
