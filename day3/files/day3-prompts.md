@@ -96,7 +96,7 @@
    - سؤال Text عنوانه «رقم الشعبة»
    - سؤال Text عنوانه «الموضوع»
    - سؤال Text عنوانه «التفاصيل»، وفعّل فيه Long answer
-3. من Settings: اجعل الرد لمن في الجامعة فقط (Only people in my organization can respond)، وفعّل Record name.
+3. افتح Settings وتأكد أن الرد لمن في الجامعة فقط (Only people in … can respond) وأن Record name مفعّل. هذا هو الإعداد الافتراضي غالبًا، فلا تغيّر شيئًا إن كان كذلك.
 4. افتح Preview وتأكد أن الأسئلة الأربعة ظاهرة، وأن عليها علامة الإجابة المطلوبة.
 5. من Collect responses انسخ رابط النموذج وأعطني إياه، ولا ترسله لأحد.
 لا تفتح ولا تعدّل أي نموذج آخر في حسابي.
@@ -115,10 +115,11 @@
 ```
 استخدم Claude in Chrome.
 افتح microsoft365.com، ومن قائمة التطبيقات افتح SharePoint.
-1. اضغط + Create site، واختر Team site، ثم القالب Standard team.
-2. اسم الموقع: «طلبات الطلاب تجريبي»، واكتب في خانة Site address العنوان StudentRequestsDemo، والوصف: «سجل طلبات الطلاب (تدريب)»، والخصوصية Private. لا تضف أعضاء.
-3. توقف قبل الضغط على Create site وأرني الإعدادات. بعد موافقتي أنشئه وأعطني رابطه.
-إن لم يظهر خيار Create site فأخبرني، ولا تجرّب طرقًا أخرى.
+1. من الشريط الجانبي اختر Build، ثم بطاقة Site، وانتظر نافذة Select a site template.
+2. اختر Team site، ثم القالب Standard team، ثم Use template.
+3. في Set up your site: اسم الموقع «طلبات الطلاب تجريبي»، والوصف «سجل طلبات الطلاب (تدريب)»، واكتب في Site address العنوان StudentRequestsDemo، والتصنيف (Sensitivity) Public - عام، واللغة English.
+4. توقف قبل Create site وأرني الإعدادات. بعد موافقتي أنشئه، ثم Go to site وأعطني رابطه.
+إن لم تظهر نافذة القوالب خلال دقيقة فأخبرني، ولا تجرّب طرقًا أخرى.
 ```
 
 ### أنشئ المجلدين
